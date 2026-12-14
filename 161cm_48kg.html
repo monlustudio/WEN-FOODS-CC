@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>靖雯的飲食紀錄 · 161cm / 48kg</title>
+<style>
+/* 整體配色與基礎樣式 */
+:root{--bg:#FAF7F5;--card:#FFF;--dark:#231F20;--dark2:#2F2A2B;--bd:#EAE2DE;--rose:#B85D6F;--roseL:#F9ECEF;--roseM:#E58C9E;--sage:#4A7363;--sageL:#EBF3EF;--amber:#E69D45;--txt:#292425;--sub:#786E70}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--txt);padding-bottom:72px;line-height:1.38}
+button,input,select,textarea{font-family:inherit;touch-action:manipulation}
+button{cursor:pointer;border:none;background:none}
+button:active{transform:scale(.97)}
+
+/* 頂部導覽列，按鈕強制單行不換行 */
+.hdr{position:sticky;top:0;z-index:30;background:var(--dark);color:#fff;padding:10px 14px;border-bottom:1px solid #3A3335}
+.hdr-in{max-width:740px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.badge{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--rose),#964656);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.title{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:11px;color:#C4B8BA}
+.hdr-btns{display:flex;gap:6px;flex-shrink:0}
+.hbtn{background:var(--dark2);border:1px solid #483F42;color:#F8F2F3;font-size:12px;font-weight:600;padding:7px 10px;border-radius:10px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+
+/* 主內容容器與雙基準線儀表板 */
+.wrap{max-width:740px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+.dash{background:var(--dark);color:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 18px rgba(35,31,32,.12)}
+.mgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.mgrid{grid-template-columns:1fr 1fr}}
+.mbox{background:var(--dark2);border:1px solid #423A3C;border-radius:14px;padding:12px}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.mstat{font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.08);white-space:nowrap}
+.mnum{display:flex;align-items:baseline;gap:6px;margin:6px 0 8px}
+.mbig{font-size:26px;font-weight:800}
+.mtar{font-size:12px;color:#B8AEB0}
+.track{position:relative;height:10px;background:#171415;border-radius:99px;margin:4px 0 18px}
+.fill{height:100%;border-radius:99px;transition:width .25s,background .25s}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;box-shadow:0 0 4px #000}
+.tlabel{position:absolute;top:14px;transform:translateX(-50%);font-size:10px;color:#E5DCDE;background:#231F20;border:1px solid #4E4547;padding:1px 5px;border-radius:4px;white-space:nowrap}
+.dfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #40383A;font-size:12px;color:#DED5D7}
+.cbtn{background:rgba(255,255,255,.13);color:#fff;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;white-space:nowrap}
+
+/* 頂層主選單列：支援橫向滑動並清楚呈現自煮、早餐、午/晚餐、宵夜、點心飲料、克數精算 */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.tabs{display:flex;overflow-x:auto;background:#F1EAE7;padding:5px;gap:5px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tbtn{flex:1;min-width:82px;padding:9px 6px;border-radius:11px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap;text-align:center}
+.tbtn.on{background:#fff;color:var(--rose);box-shadow:0 1px 4px rgba(184,93,111,.15)}
+.pane{padding:14px}
+.hide{display:none!important}
+.srow{display:flex;gap:8px;margin-bottom:10px}
+.inp{width:100%;padding:9px 11px;border:1px solid #DDD2CE;border-radius:10px;font-size:13px;background:#FCF9F8;color:var(--txt)}
+.inp:focus{outline:none;border-color:var(--rose);background:#fff}
+.addbtn{background:var(--roseL);color:var(--rose);font-size:12px;font-weight:700;padding:0 12px;border-radius:10px;white-space:nowrap}
+
+/* 子分類與卡片網格 */
+.cats{display:flex;overflow-x:auto;gap:6px;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.chip{padding:6px 11px;border-radius:9px;font-size:12px;font-weight:600;background:#F4EEEC;color:#665D5F;white-space:nowrap;flex-shrink:0}
+.chip.on{background:var(--dark);color:#fff}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.fgrid{grid-template-columns:repeat(3,1fr)}}
+.fcard{position:relative;background:#FCF9F8;border:1px solid var(--bd);border-radius:14px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.fcard:active{background:var(--roseL);border-color:var(--rose)}
+.fname{font-size:13px;font-weight:700;padding-right:18px}
+.fsub{font-size:11px;color:var(--sub);margin-top:2px}
+.fmeta{margin-top:8px;padding-top:6px;border-top:1px solid #EFE7E4;display:flex;flex-direction:column;gap:3px}
+.frow{display:flex;justify-content:space-between;align-items:center}
+.bp{background:var(--sageL);color:var(--sage);font-size:11px;font-weight:800;padding:2px 6px;border-radius:5px}
+.bk{color:var(--rose);font-size:12px;font-weight:800}
+.fmacro{font-size:10.5px;color:#8E8385;display:flex;justify-content:space-between}
+.delx{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--bd);font-size:11px;color:#888;display:flex;align-items:center;justify-content:center}
+
+/* 克數精算與今日明細 */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.wpill{padding:7px 10px;border-radius:9px;font-size:12px;font-weight:600;background:#F4EEEC}
+.wpill.on{background:var(--rose);color:#fff}
+.wbox{background:#FCF9F8;border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.wctrl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sbtn{padding:7px 10px;border-radius:8px;background:#fff;border:1px solid #DDD2CE;font-size:12px;font-weight:700}
+.resbox{background:var(--roseL);border:1px solid rgba(184,93,111,.25);border-radius:14px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.pbtn{background:var(--rose);color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:10px}
+.obtn{background:#fff;border:1.5px solid var(--rose);color:var(--rose);font-size:13px;font-weight:700;padding:10px 14px;border-radius:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.lbl{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.lhdr{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #F2EAE7}
+.litem{padding:11px 14px;border-bottom:1px solid #F7F1EF;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.litem:last-child{border-bottom:none}
+.qbox{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.qbtn{width:30px;height:30px;border-radius:8px;background:#F4EEEC;font-weight:800;font-size:15px}
+
+/* 彈窗與提示訊息 */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.mbox2{background:#fff;border-radius:18px;width:100%;max-width:410px;padding:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;font-size:12px;font-weight:600;padding:9px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <div class="badge">雯</div>
+      <div style="min-width:0">
+        <div class="title">靖雯的飲食紀錄 · 161cm / 48kg</div>
+        <div class="sub" id="dateTxt">今日飲食紀錄</div>
+      </div>
+    </div>
+    <div class="hdr-btns">
+      <button type="button" class="hbtn" data-act="open-bk">💾 備份/摘要</button>
+      <button type="button" class="hbtn" data-act="open-goal">⚙️ 目標</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 雙基準線儀表板 -->
+  <section class="dash">
+    <div class="mgrid">
+      <div class="mbox">
+        <div class="mtop">
+          <span style="color:#6EC29E">● 純蛋白質攝取</span>
+          <span class="mstat" id="pStat">未達低標</span>
+        </div>
+        <div class="mnum">
+          <span class="mbig" id="pCur">0</span>
+          <span class="mtar">/ 建議 <span id="pTar">72</span>g (低標 <span id="pMin">55</span>g)</span>
+        </div>
+        <div class="track">
+          <div class="fill" id="pBar" style="width:0%;background:#6EC29E"></div>
+          <div class="tick" id="pTick" style="left:76.4%"><span class="tlabel" id="pTickLbl">低標 55g</span></div>
+        </div>
+      </div>
+      <div class="mbox">
+        <div class="mtop">
+          <span style="color:var(--roseM)">● 總熱量攝取</span>
+          <span class="mstat" id="cStat">未達低標</span>
+        </div>
+        <div class="mnum">
+          <span class="mbig" id="cCur">0</span>
+          <span class="mtar">/ 建議 <span id="cTar">1350</span> (低標 <span id="cMin">1150</span>)</span>
+        </div>
+        <div class="track">
+          <div class="fill" id="cBar" style="width:0%;background:var(--roseM)"></div>
+          <div class="tick" id="cTick" style="left:85.2%"><span class="tlabel" id="cTickLbl">低標 1150</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="dfoot">
+      <div>脂肪 <strong id="fCur" style="color:#fff">0</strong>g ｜ 碳水 <strong id="cbCur" style="color:#fff">0</strong>g ｜ 花費 $<strong id="costCur" style="color:#fff">0</strong></div>
+      <button type="button" class="cbtn" data-act="copy-sum">📋 複製今日摘要</button>
+    </div>
+  </section>
+
+  <!-- 頂層主選單：自煮食材在前，早餐、午/晚餐、宵夜、點心飲料與克數精算皆在上一級直接切換 -->
+  <section class="card">
+    <div class="tabs" id="tabBar">
+      <button type="button" class="tbtn on" data-act="tab" data-t="cook">🍳 自煮食材</button>
+      <button type="button" class="tbtn" data-act="tab" data-t="bk">🌅 早餐</button>
+      <button type="button" class="tbtn" data-act="tab" data-t="lunch">☀️ 午/晚餐</button>
+      <button type="button" class="tbtn" data-act="tab" data-t="night">🌙 宵夜</button>
+      <button type="button" class="tbtn" data-act="tab" data-t="snack">🧋 點心飲料</button>
+      <button type="button" class="tbtn" data-act="tab" data-t="weight">⚖️ 克數精算</button>
+    </div>
+
+    <!-- 1. 自煮食材區（預設首頁） -->
+    <div id="pane-cook" class="pane">
+      <div class="srow">
+        <input type="text" id="qCook" class="inp" placeholder="🔍 搜尋雞腿排、生魚片、豆腐、蔬果、100cc米杯...">
+        <button type="button" class="addbtn" data-act="open-cust" data-def="c_meat">+ 新增食材</button>
+      </div>
+      <div class="cats" id="cookCatBar"></div>
+      <div class="fgrid" id="cookGrid"></div>
+    </div>
+
+    <!-- 2. 外食：早餐（頂層主選單直接切換） -->
+    <div id="pane-bk" class="pane hide">
+      <div class="srow">
+        <input type="text" id="qBk" class="inp" placeholder="🔍 搜尋蛋餅、荷包蛋、雞塊、熱狗、薯條、豆漿、紅茶...">
+        <button type="button" class="addbtn" data-act="open-cust" data-def="o_bk">+ 新增早餐</button>
+      </div>
+      <div class="fgrid" id="bkGrid"></div>
+    </div>
+
+    <!-- 3. 外食：午/晚餐（頂層主選單直接切換） -->
+    <div id="pane-lunch" class="pane hide">
+      <div class="srow">
+        <input type="text" id="qLunch" class="inp" placeholder="🔍 搜尋健康餐盒、火鍋、滷肉飯、便當、牛肉麵、丼飯...">
+        <button type="button" class="addbtn" data-act="open-cust" data-def="o_lunch">+ 新增午晚餐</button>
+      </div>
+      <div class="fgrid" id="lunchGrid"></div>
+    </div>
+
+    <!-- 4. 外食：宵夜（頂層主選單直接切換） -->
+    <div id="pane-night" class="pane hide">
+      <div class="srow">
+        <input type="text" id="qNight" class="inp" placeholder="🔍 搜尋鹽水雞、滷味、鹹酥雞、雞排、刈包、豆花...">
+        <button type="button" class="addbtn" data-act="open-cust" data-def="o_night">+ 新增宵夜</button>
+      </div>
+      <div class="fgrid" id="nightGrid"></div>
+    </div>
+
+    <!-- 5. 點心飲料專區 -->
+    <div id="pane-snack" class="pane hide">
+      <div class="srow">
+        <input type="text" id="qSnack" class="inp" placeholder="🔍 搜尋手搖飲、咖啡、蛋糕、車輪餅、泡芙...">
+        <button type="button" class="addbtn" data-act="open-cust" data-def="d_drink">+ 新增點心</button>
+      </div>
+      <div class="cats" id="snackCatBar"></div>
+      <div class="fgrid" id="snackGrid"></div>
+    </div>
+
+    <!-- 6. 克數精算器 -->
+    <div id="pane-weight" class="pane hide">
+      <span class="lbl">1. 選擇食材（每 100g 全聯最新售價與營養基準）</span>
+      <div class="pills" id="wPills"></div>
+      <div class="wbox">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:13px">2. 輸入實際重量 (g)</strong>
+          <input type="number" id="wGram" class="inp" style="width:96px;text-align:right;font-weight:800;font-size:16px" value="100" min="1">
+        </div>
+        <div class="wctrl">
+          <button type="button" class="sbtn" data-act="w-add" data-v="50">+50g</button>
+          <button type="button" class="sbtn" data-act="w-add" data-v="100">+100g</button>
+          <button type="button" class="sbtn" data-act="w-set" data-v="85">85g(100cc米)</button>
+          <button type="button" class="sbtn" data-act="w-set" data-v="100">100g</button>
+          <button type="button" class="sbtn" data-act="w-set" data-v="150">150g</button>
+        </div>
+      </div>
+      <div class="resbox">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--rose)" id="wTitle">美國板腱牛排 · 100g</div>
+          <div style="font-size:14px;font-weight:800;margin-top:3px" id="wRes">20.5g 蛋白 ｜ 185 kcal ｜ $89</div>
+        </div>
+        <button type="button" class="pbtn" data-act="w-ok">＋ 加入紀錄</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 今日飲食明細 -->
+  <section class="card">
+    <div class="lhdr">
+      <strong style="font-size:15px">今日飲食明細 (<span id="logCnt">0</span> 份)</strong>
+      <button type="button" id="clrBtn" class="hide" style="font-size:12px;color:#C94A4A;font-weight:700" data-act="clr-log">清空</button>
+    </div>
+    <div id="logList"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<!-- 雙基準線目標設定視窗 -->
+<div id="goalModal" class="modal hide">
+  <div class="mbox2">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong>⚙️ 靖雯的雙基準線目標 (161cm/48kg)</strong>
+      <button type="button" data-act="close-m" style="font-size:18px;padding:2px 6px">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+      <button type="button" class="addbtn" style="padding:8px;text-align:left" data-act="pre-goal" data-pm="55" data-pt="75" data-cm="1100" data-ct="1200">✨ 緊實減脂：蛋白 55/75g · 熱量 1100/1200</button>
+      <button type="button" class="addbtn" style="padding:8px;text-align:left" data-act="pre-goal" data-pm="55" data-pt="72" data-cm="1150" data-ct="1350">🌸 日常維持（預設）：蛋白 55/72g · 熱量 1150/1350</button>
+      <button type="button" class="addbtn" style="padding:8px;text-align:left" data-act="pre-goal" data-pm="60" data-pt="80" data-cm="1350" data-ct="1550">💪 增肌線條：蛋白 60/80g · 熱量 1350/1550</button>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">蛋白質低標 (g)</label><input type="number" id="mPMin" class="inp"></div>
+      <div><label class="lbl">蛋白質建議 (g)</label><input type="number" id="mPTar" class="inp"></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">熱量低標 (kcal)</label><input type="number" id="mCMin" class="inp"></div>
+      <div><label class="lbl">熱量建議 (kcal)</label><input type="number" id="mCTar" class="inp"></div>
+    </div>
+    <button type="button" class="pbtn" style="width:100%;margin-top:6px" data-act="save-goal">套用設定</button>
+  </div>
+</div>
+
+<!-- 新增自訂項目視窗 -->
+<div id="custModal" class="modal hide">
+  <div class="mbox2">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong>➕ 新增自訂餐點 / 食材</strong>
+      <button type="button" data-act="close-m" style="font-size:18px;padding:2px 6px">✕</button>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">名稱</label><input type="text" id="cName" class="inp" placeholder="如：超商鮪魚飯糰"></div>
+      <div><label class="lbl">歸屬分類</label><select id="cCat" class="inp"></select></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">份量說明</label><input type="text" id="cSub" class="inp" placeholder="如：1顆"></div>
+      <div><label class="lbl">價格 ($ 選填)</label><input type="number" id="cPrice" class="inp" placeholder="35"></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">熱量 (kcal)</label><input type="number" id="cKcal" class="inp" placeholder="215"></div>
+      <div><label class="lbl">蛋白質 (g)</label><input type="number" id="cPro" class="inp" step="0.1" placeholder="6.5"></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">脂肪 (g)</label><input type="number" id="cFat" class="inp" step="0.1" placeholder="4.2"></div>
+      <div><label class="lbl">碳水 (g)</label><input type="number" id="cCarb" class="inp" step="0.1" placeholder="38"></div>
+    </div>
+    <button type="button" class="pbtn" style="width:100%;margin-top:6px" data-act="save-cust">儲存到清單</button>
+  </div>
+</div>
+
+<!-- 備份與還原視窗 -->
+<div id="bkModal" class="modal hide">
+  <div class="mbox2">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong>💾 備份與還原資料</strong>
+      <button type="button" data-act="close-m" style="font-size:18px;padding:2px 6px">✕</button>
+    </div>
+    <p style="font-size:11px;color:var(--sub);margin-bottom:8px">可複製下方 JSON 代碼貼到 LINE 保存，或貼上備份還原自訂餐點與紀錄：</p>
+    <textarea id="bkArea" class="inp" rows="4" style="font-family:monospace;font-size:11px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button type="button" class="obtn" style="flex:1" data-act="copy-bk">📋 複製JSON</button>
+      <button type="button" class="pbtn" style="flex:1" data-act="rest-bk">📥 貼上還原</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 安全儲存容錯層 (Chrome content:// / 預覽器自動退回記憶體) */
+  var mem={},hasLS=false;
+  try{localStorage.setItem('_jw','1');localStorage.removeItem('_jw');hasLS=true;}catch(e){}
+  function gSet(k,v){mem[k]=v;if(hasLS)try{localStorage.setItem(k,v);}catch(e){}}
+  function gGet(k){if(hasLS)try{return localStorage.getItem(k);}catch(e){}return mem[k]||null;}
+
+  var ALL_CATS=[
+    ['c_meat','自煮 · 肉類'],['c_fish','自煮 · 海鮮'],['c_egg','自煮 · 蛋豆丸餃'],['c_staple','自煮 · 主食澱粉'],
+    ['c_veg','自煮 · 蔬菜菇類'],['c_fruit','自煮 · 水果專區'],['c_cond','自煮 · 調味料'],['c_bk','自煮 · 早餐乳清'],
+    ['o_bk','外食 · 早餐'],['o_lunch','外食 · 午/晚餐'],['o_night','外食 · 宵夜'],
+    ['d_drink','點心飲料 · 飲料手搖/咖啡'],['d_sweet','點心飲料 · 甜點麵包/零食']
+  ];
+  var SNACK_CATS=[['all','全部點心飲料'],['d_drink','🧋 飲料手搖/咖啡'],['d_sweet','🍰 甜點麵包/零食']];
+  var COOK_CATS=[
+    ['all','全部自煮'],['c_meat','🥩 肉類'],['c_fish','🦐 海鮮'],['c_egg','🥚 蛋豆丸餃'],
+    ['c_staple','🍚 主食澱粉'],['c_veg','🥬 蔬菜菇類'],['c_fruit','🍎 水果專區'],
+    ['c_cond','🧂 調味料'],['c_bk','🥛 早餐乳清']
+  ];
+
+  /* 緊湊管線壓縮資料庫: cat~name~unit~kcal~pro~fat~carb~price (全聯牛肉已校準真實單價) */
+  var RAW=[
+    // === 自煮食材 ===
+    'c_meat~去骨雞腿排(煎脆逼油)~220g/1片~340~38~20~0~77',
+    'c_meat~鮮嫩雞胸肉~100g~115~23~2~0~30',
+    'c_meat~雞里肌肉~100g~110~23.5~1.2~0~32',
+    'c_meat~豬里肌薄切肉片~100g~148~21~6.8~0~43',
+    'c_meat~豬梅花炒肉片~100g~235~18.5~17.5~0~50',
+    'c_meat~豬五花薄切肉片~100g~345~14.5~31.5~0~48',
+    'c_meat~美國板腱牛排~100g~185~20.5~11~0~89',
+    'c_meat~牛肋條~100g~295~17.5~24.5~0~90',
+    'c_meat~牛五花火鍋片~100g~330~15~30~0~79',
+    'c_meat~沙朗/肋眼牛排~100g~250~19~19~0~120',
+    'c_fish~鮭魚生魚片~100g/約7片~208~20~13.5~0~110',
+    'c_fish~鮪魚/旗魚生魚片~100g/約7片~115~24~1.5~0~95',
+    'c_fish~綜合生魚片拼盤~150g/約10片~220~31|9.5~1~150',
+    'c_fish~白蝦仁~100g~85~18.5~0.8~0.5~45',
+    'c_fish~文蛤/蛤蜊(帶殼)~300g/1盒~55~9.5~0.8~2.2~55',
+    'c_fish~透抽/中卷~100g~75~15.5~0.9~0.8~48',
+    'c_fish~台灣鯛魚排~100g~105~20.5~2.2~0~38',
+    'c_fish~鮭魚菲力排~150g/1片~315~30~21~0~95',
+    'c_egg~雞蛋~1顆~72~6.8~5~0.4~7',
+    'c_egg~嫩豆腐~150g/半盒~78~7.8~4.2~2.4~10',
+    'c_egg~板豆腐~150g/半盒~125~12.8~6.8~3~12',
+    'c_egg~毛豆仁~100g~125~11.8~5.2~8.5~22',
+    'c_egg~麻辣鴨血~150g~48~8.5~0.5~1.8~20',
+    'c_staple~白米 1米杯(100cc)~生85g/熟185g~300~5.8~0.6~66~5',
+    'c_staple~燕麥白飯 1米杯(100cc)~生80g/熟180g~290~7.2~1.5~61~6',
+    'c_staple~白米飯 1小碗~熟150g~275~4.5~0.5~61~5',
+    'c_staple~義大利麵(乾重)~100g~355~12~1.5~72~12',
+    'c_staple~烤/蒸地瓜~150g/1條~185~2.2~0.3~43~25',
+    'c_staple~油漬鯷魚(瀝油)~10g~21~2.9~1~0~15',
+    'c_staple~明太子~20g/1小條~26~4.2~0.5~1.1~28',
+    'c_staple~花生湯圓~1顆約22g~72~1.4~3.6~8.5~6',
+    'c_veg~水蓮/小松菜/青江菜~100g~16~1.3~0.2~2.8~18',
+    'c_veg~娃娃菜/高麗菜~150g~30~1.8~0.2~5.5~16',
+    'c_veg~花椰菜(青/白)~100g~32~2.8~0.3~5.5~22',
+    'c_veg~鴻喜菇/雪白菇/金針菇~100g~28~2.5~0.3~5.4~20',
+    'c_veg~玉米筍/南瓜/馬鈴薯~100g~60~1.9~0.2~13.5~18',
+    'c_veg~小黃瓜/櫛瓜~100g~16~1.1~0.2~3~18',
+    'c_veg~洋蔥~1/4顆約50g~20~0.6~0.1~4.6~5',
+    'c_fruit~小柳丁~1顆/果肉95g~42~0.8~0~10.5~8',
+    'c_fruit~藍莓~50g/一小把~28~0.4~0.2~7.2~30',
+    'c_fruit~珍珠芭樂~半顆約150g~57~1.4~0.2~13.8~18',
+    'c_fruit~香蕉~1根約110g果肉~95~1.2~0.3~24~12',
+    'c_fruit~蘋果~1顆約180g~92~0.5~0.3~24.5~25',
+    'c_fruit~奇異果~1顆約85g果肉~48~0.9~0.4~11.5~18',
+    'c_fruit~小番茄~15顆約150g~48~1.4~0.3~11~25',
+    'c_fruit~火龍果~半顆約180g~90~1.8~0.4~21.5~22',
+    'c_fruit~愛文芒果~半顆約150g~88~1~0.3~22~28',
+    'c_fruit~草莓~8顆約120g~42~0.9~0.3~9.8~45',
+    'c_cond~糖(白砂糖/冰糖)~10g/約2小匙~39~0~0~10~1',
+    'c_cond~橄欖油/烹調油~10g/約1大匙~88~0~10~0~5',
+    'c_cond~番茄糊冰磚~30g~25~1.2~0.1~5.4~6',
+    'c_cond~XO醬(固形物)~15g/1匙~68~2.2~5.8~1.8~15',
+    'c_cond~芝麻醬/胡麻醬~15g/1匙~92~2.6~8~2.5~6',
+    'c_bk~無糖希臘優格~100g~95~9~5~3.5~35',
+    'c_bk~豐力富原味乳清~1匙35g~139~25~2.5~4.3~28',
+    'c_bk~大燕麥片~40g~152~5.2~2.8~26.8~6',
+    'c_bk~花釀/蜂蜜~15g~46~0~0~12~10',
+    'c_bk~甜酒釀~50g~85~1.5~0.2~19~12',
+    // === 外食：早餐 (高頻單點置頂 + 豐富早餐品項) ===
+    'o_bk~荷包蛋/水煮蛋~1顆~78~6.8~5.5~0.4~15',
+    'o_bk~麥克雞塊~4塊/一份~194~10.5~12~11~40',
+    'o_bk~早餐店熱狗~2根/一份~168~6.5~14~4~25',
+    'o_bk~早餐店薯條~小份~225~3.2~11~28~35',
+    'o_bk~無糖豆漿~中杯350ml~115~12.5~5.5~4~20',
+    'o_bk~早餐店紅茶~中杯微糖/半糖~88~0~0~22~20',
+    'o_bk~原味蛋餅~1份~245~8.5~11~28~35',
+    'o_bk~起司蛋餅~1份~320~13~16.5~29~45',
+    'o_bk~培根蛋餅~1份~340~12~19~29~45',
+    'o_bk~火腿蛋餅~1份~295~11.5~14~29~45',
+    'o_bk~鮪魚蛋餅~1份~335~16.5~16~29~50',
+    'o_bk~玉米蛋餅~1份~285~9.5~12~34~45',
+    'o_bk~蔬菜/高麗菜蛋餅~1份~265~9~11.5~31~45',
+    'o_bk~薯餅塔蛋餅~1份~460~12~26~44~65',
+    'o_bk~火腿蛋吐司(切邊)~1份~310~13~11~39~45',
+    'o_bk~豬排蛋吐司~1份~420~21~16~46~60',
+    'o_bk~鮪魚蛋吐司~1份~365~18~13~42~55',
+    'o_bk~總匯三明治~1份~520~22~24~54~75',
+    'o_bk~培根起司貝果~1份~430~16~17~53~65',
+    'o_bk~花生厚片吐司~1片~360~9.5~15~46~35',
+    'o_bk~奶酥厚片吐司~1片~390~7.5~19~47~35',
+    'o_bk~巧克力薄片吐司~1份~245~5.5~8~37~25',
+    'o_bk~港式蘿蔔糕~2片~230~3.5~9~34~35',
+    'o_bk~蘿蔔糕加蛋~1份~315~10.5~15~35~50',
+    'o_bk~蘑菇/黑胡椒鐵板麵~1份~480~12~16~72~50',
+    'o_bk~鐵板麵加蛋加豬排~1份~690~29~28~78~85',
+    'o_bk~燒餅夾蛋~1份~365~12~16~43~40',
+    'o_bk~燒餅油條~1套~530~11~27~60~45',
+    'o_bk~傳統飯糰(含油條肉鬆)~1顆~490~13~18~68~45',
+    'o_bk~紫米鮪魚/雞肉飯糰~1顆~410~17~11~61~50',
+    'o_bk~黑糖/白饅頭夾蛋~1顆~345~13~7~57~35',
+    'o_bk~鮮肉包~1顆~245~9~8~34~25',
+    'o_bk~高麗菜/鮮肉水煎包~2顆~340~12~14~42~40',
+    'o_bk~小籠包~8顆~480~20~22~50~95',
+    'o_bk~鍋貼~8顆~540~19~25~59~60',
+    'o_bk~卡啦雞腿堡(加蛋)~1個~560~24~28~52~75',
+    'o_bk~麥當勞豬肉滿福堡加蛋~1個~380~21~19~31~62',
+    'o_bk~超商輕食(地瓜+無糖豆漿+茶葉蛋)~1組~390~23~10~51~68',
+    'o_bk~早午餐拼盤(歐姆蛋+沙拉+麵包)~1份~590~25~28~58~240',
+    // === 外食：午/晚餐 ===
+    'o_lunch~健康餐盒(水煮雞胸+紫米+三菜)~1盒~490~36~10~64~130',
+    'o_lunch~健康餐盒(舒肥牛/鮭魚)~1盒~560~34~18~65~165',
+    'o_lunch~個人涮涮鍋(清湯+肉盤+菜盤)~1鍋~580~38~20~56~280',
+    'o_lunch~麻辣個人鍋(含鴨血豆腐)~1鍋~860~42~46~66~320',
+    'o_lunch~滷肉飯(小碗)~1碗~410~13~19~46~40',
+    'o_lunch~滷肉飯(大碗)~1碗~590~18~27~68~55',
+    'o_lunch~控肉飯便當~1份~810~31~38~85~110',
+    'o_lunch~炸排骨便當~1份~860~32~37~98~115',
+    'o_lunch~滷雞腿便當~1份~750~35~25~94~115',
+    'o_lunch~炸雞腿便當~1份~920~36~42~98~120',
+    'o_lunch~燒臘三寶飯~1份~880~37~35~102~130',
+    'o_lunch~蜜汁叉燒飯~1份~760~30~24~104~115',
+    'o_lunch~海南雞飯~1份~670~33~21~84~120',
+    'o_lunch~嘉義火雞肉飯(大碗)~1碗~440~19~14~58~50',
+    'o_lunch~紅燒牛肉麵~1碗~680~35~22~82~160',
+    'o_lunch~清燉牛肉麵~1碗~560~34~13~76~160',
+    'o_lunch~陽春湯麵~1碗~380~11~10~60~45',
+    'o_lunch~麻醬乾麵~1碗~560~15~26~66~60',
+    'o_lunch~榨菜肉絲麵~1碗~450~16~12~68~65',
+    'o_lunch~鮮肉餛飩麵~1碗~480~19~14~68~75',
+    'o_lunch~高麗菜/韭菜水餃~10顆~510~21~19~62~75',
+    'o_lunch~招牌鍋貼~10顆~680~24~32~74~75',
+    'o_lunch~傳統麻醬涼麵~1份~530~14~23~66~55',
+    'o_lunch~日式咖哩雞肉飯~1份~740~26~22~108~130',
+    'o_lunch~日式咖哩豬排飯~1份~910~32~35~114~155',
+    'o_lunch~火腿/肉絲蛋炒飯~1份~730~21~25~104~90',
+    'o_lunch~肉絲炒麵~1份~670~20~23~95~90',
+    'o_lunch~日式牛丼~1碗~680~25~21~96~129',
+    'o_lunch~滑蛋親子丼~1碗~630~31~15~90~135',
+    'o_lunch~日式炸豬排丼~1碗~850~33~32~106~160',
+    'o_lunch~豚骨拉麵~1碗~780~30~32~92~220',
+    'o_lunch~番茄海鮮義大利麵(清炒/紅醬)~1盤~580~26~14~86~180',
+    'o_lunch~奶油白醬培根義大利麵~1盤~790~23~36~92~185',
+    'o_lunch~迴轉壽司/握壽司~8貫~430~22~8~66~160',
+    'o_lunch~Poke 夏威夷生魚飯(半飯半菜)~1碗~510~32~14~62~180',
+    'o_lunch~平價鐵板燒(牛/豬+兩樣青菜)~1套~620~32~34~46~180',
+    'o_lunch~Subway 6吋潛艇堡(火雞胸/嫩雞)~1個~340~22~5~50~125',
+    'o_lunch~麥當勞大麥克+中薯~1套~880~29~44~92~145',
+    // === 外食：宵夜 ===
+    'o_night~鹽水雞(雞胸+3樣青菜)~1份~360~38~11~24~130',
+    'o_night~加熱滷味(肉片+豆干+青菜+冬粉)~1盤~490~26~16~58~120',
+    'o_night~加熱滷味(王子麵+肉片+丸餃)~1盤~680~28~26~82~135',
+    'o_night~無骨鹹酥雞~1份~520~28~32~30~75',
+    'o_night~炸甜不辣~1份~360~9~18~40~45',
+    'o_night~豪大大炸雞排~1片~630~42~34~38~90',
+    'o_night~QQ地瓜球~10顆~280~2~11~43~40',
+    'o_night~蚵仔煎~1份~460~16~22~48~75',
+    'o_night~大腸包小腸~1組~580~20~28~62~75',
+    'o_night~炸臭豆腐(附泡菜)~1份~530~22~32~38~65',
+    'o_night~大腸蚵仔麵線~1碗~420~16~14~56~65',
+    'o_night~藥燉排骨~1碗~390~28~24~14~95',
+    'o_night~台南牛肉湯/羊肉湯(清湯)~1碗~260~26~12~8~130',
+    'o_night~碳烤肉串/雞肉串~3串~350~26~20~14~120',
+    'o_night~火焰骰子牛~1份~320~24~22~6~120',
+    'o_night~碳烤玉米~1支~340~8~12~50~80',
+    'o_night~赤肉胡椒餅~1顆~430~18~16~52~60',
+    'o_night~蔥抓餅加蛋~1份~450~13~24~45~50',
+    'o_night~傳統刈包(控肉+花生粉)~1個~480~19~24~46~65',
+    'o_night~炸/蒸肉圓~1顆~380~11~16~48~50',
+    'o_night~傳統潤餅~1捲~390~16~12~54~60',
+    'o_night~章魚小丸子~6顆~320~10~14~38~55',
+    'o_night~煎鳥蛋串~5顆~145~9~10~5~30',
+    'o_night~冰鎮滷雞爪/鴨翅~1份~280~22~16~10~60',
+    'o_night~筒仔米糕~1個~370~11~12~54~45',
+    'o_night~台南擔仔麵~1碗~310~13~10~42~55',
+    'o_night~永和豆漿宵夜(蛋餅+無糖豆漿)~1組~360~21~16~32~60',
+    'o_night~泡麵加蛋(麵吃完不喝湯)~1碗~440~16~18~52~45',
+    'o_night~關東煮(白蘿蔔+黑輪+蛋+豆腐)~1碗~290~18~9~34~85',
+    'o_night~夜市鐵板牛排(含蛋麵醬)~1份~840~42~38~82~180',
+    // === 點心飲料專區 ===
+    'd_drink~無糖綠茶/烏龍茶/紅茶~700ml~0~0~0~0~35',
+    'd_drink~美式黑咖啡(無糖)~480ml~10~0.3~0~1.5~45',
+    'd_drink~無糖冰/熱拿鐵~480ml/大杯~145~7.5~7.8~11~55',
+    'd_drink~燕麥奶拿鐵(無糖)~480ml/大杯~195~3.5~6.5~30~75',
+    'd_drink~無糖豆漿~400ml/1瓶~132~13.6~6.8~4~20',
+    'd_drink~微糖鮮奶茶~500ml/中杯~210~4.5~6.5~33~55',
+    'd_drink~微糖珍珠鮮奶茶~500ml/中杯~310~4.5~6.5~58~65',
+    'd_drink~半糖珍珠奶茶(奶精)~700ml/大杯~450~3.5~16~72~65',
+    'd_drink~全糖珍珠奶茶(奶精)~700ml/大杯~580~3.5~16~104~65',
+    'd_drink~多多綠茶(微糖)~700ml/大杯~240~1.8~0.3~57~50',
+    'd_drink~百香雙響炮/水果茶(半糖)~700ml~320~1~0.5~78~65',
+    'd_drink~楊枝甘露~500ml~360~3.5~8~68~80',
+    'd_drink~木瓜牛奶~500ml~290~8~7~48~65',
+    'd_drink~綠豆沙牛奶~500ml~340~7.5~6~64~60',
+    'd_sweet~紅豆/奶油車輪餅~2個~360~8~10~58~40',
+    'd_sweet~原味雞蛋糕~5個~260~6.5~8~40~45',
+    'd_sweet~葡式蛋撻~1顆~255~4.5~15~25~45',
+    'd_sweet~港式菠蘿麵包~1個~365~7.5~14~52~38',
+    'd_sweet~法式可頌~1個~280~5~16~29~55',
+    'd_sweet~黑糖肉桂捲~1個~420~6.5~18~58~95',
+    'd_sweet~巴斯克乳酪蛋糕~1片~340~6.5~24~24~120',
+    'd_sweet~提拉米蘇~1份~360~5.5~22~34~130',
+    'd_sweet~脆皮香草泡芙~1顆~240~4~14~24~55',
+    'd_sweet~草莓大福~1顆~185~2.5~1.5~40~55',
+    'd_sweet~鮮奶麻糬(沾花生粉)~1份~270~4.5~7~47~60',
+    'd_sweet~舒芙蕾鬆餅(含鮮奶油)~1份~480~9~22~62~180',
+    'd_sweet~綜合粉圓花生豆花~1碗~340~11~8~56~50',
+    'd_sweet~檸檬愛玉/仙草冰(微糖)~1碗~140~0.5~0~34~45',
+    'd_sweet~綜合剉冰(選3種料)~1碗~420~5~4~90~65',
+    'd_sweet~霜淇淋~1支~195~3.5~7~29~49',
+    'd_sweet~紅豆湯圓~4顆~290~5~11~42~55',
+    'd_sweet~拔絲地瓜~1份~410~2~14~68~60',
+    'd_sweet~義美小泡芙~1盒~310~4.5~18~32~32',
+    'd_sweet~70%黑巧克力~3片約25g~140~2~10.5~9.5~35'
+  ].join('\n');
+
+  var DB=RAW.split('\n').map(function(ln,idx){
+    var p=ln.split('~');
+    return ['d_'+idx,p[0],p[1],p[2],+p[3],+p[4],+p[5],+p[6],+p[7]];
+  });
+
+  /* 克數精算器每100g基準 (全聯牛肉已更新真實單價) */
+  var WDB=[
+    '美國板腱牛排~185~20.5~11~0~89',
+    '牛肋條~295~17.5~24.5~0~90',
+    '牛五花火鍋片~330~15~30~0~79',
+    '沙朗/肋眼牛排~250~19~19~0~120',
+    '鮮嫩雞胸肉~115~23~2~0~30',
+    '去骨雞腿排~165~18.5~10~0~35',
+    '豬里肌薄切肉片~148~21~6.8~0~43',
+    '豬梅花炒肉片~235~18.5~17.5~0~50',
+    '鮭魚生魚片~208~20~13.5~0~110',
+    '台灣鯛魚排~105~20.5~2.2~0~38',
+    '白蝦仁~85~18.5~0.8~0.5~45',
+    '生白米(85g=100cc杯)~353~6.8~0.7~77.6~6',
+    '花椰菜/青菜~25~2~0.3~4.5~18',
+    '香蕉/芭樂(果肉)~62~1~0.2~15~12'
+  ].map(function(s){var p=s.split('~');return [p[0],+p[1],+p[2],+p[3],+p[4],+p[5]];});
+
+  var st={
+    goals:{pMin:55,pTar:72,cMin:1150,cTar:1350},
+    cust:[],log:[],
+    cookCat:'all',qCook:'',
+    qBk:'',qLunch:'',qNight:'',
+    snackCat:'all',qSnack:'',
+    wIdx:0
+  };
+
+  function load(){
+    try{
+      var r=gGet('jw_nutri_v2');
+      if(r){
+        var d=JSON.parse(r);
+        if(d.goals)st.goals=d.goals;
+        if(Array.isArray(d.cust))st.cust=d.cust;
+        if(Array.isArray(d.log))st.log=d.log;
+      }
+    }catch(e){}
+  }
+  function save(){
+    try{gSet('jw_nutri_v2',JSON.stringify({goals:st.goals,cust:st.cust,log:st.log}));}catch(e){}
+  }
+  function toast(m){
+    var el=document.getElementById('toast');
+    el.textContent=m;el.classList.add('show');
+    clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show');},1700);
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];});}
+  function allItems(){return st.cust.concat(DB);}
+
+  function renderDash(){
+    var p=0,c=0,f=0,cb=0,cost=0;
+    for(var i=0;i<st.log.length;i++){
+      var it=st.log[i];
+      p+=it[3]*it[7];c+=it[2]*it[7];f+=it[4]*it[7];cb+=it[5]*it[7];cost+=it[6]*it[7];
+    }
+    p=Math.round(p*10)/10;c=Math.round(c);f=Math.round(f*10)/10;cb=Math.round(cb*10)/10;cost=Math.round(cost);
+    var g=st.goals;
+    document.getElementById('pCur').textContent=p;
+    document.getElementById('pMin').textContent=g.pMin;
+    document.getElementById('pTar').textContent=g.pTar;
+    document.getElementById('cCur').textContent=c;
+    document.getElementById('cMin').textContent=g.cMin;
+    document.getElementById('cTar').textContent=g.cTar;
+    document.getElementById('fCur').textContent=f;
+    document.getElementById('cbCur').textContent=cb;
+    document.getElementById('costCur').textContent=cost;
+
+    var pPct=Math.min(100,Math.round((p/g.pTar)*100));
+    var pTk=Math.min(94,Math.max(8,(g.pMin/g.pTar)*100));
+    document.getElementById('pTick').style.left=pTk.toFixed(1)+'%';
+    document.getElementById('pTickLbl').textContent='低標 '+g.pMin+'g';
+    var pBar=document.getElementById('pBar'),pStat=document.getElementById('pStat');
+    pBar.style.width=pPct+'%';
+    if(p<g.pMin){pBar.style.background='#E69D45';pStat.style.color='#F5B971';pStat.textContent='未達低標 (差'+(Math.round((g.pMin-p)*10)/10)+'g)';}
+    else if(p<g.pTar){pBar.style.background='#6EC29E';pStat.style.color='#8CE0BC';pStat.textContent='✓ 已達低標 '+g.pMin+'g';}
+    else{pBar.style.background='#34D399';pStat.style.color='#6EE7B7';pStat.textContent='★ 達成建議 '+g.pTar+'g';}
+
+    var cPct=Math.min(100,Math.round((c/g.cTar)*100));
+    var cTk=Math.min(94,Math.max(8,(g.cMin/g.cTar)*100));
+    document.getElementById('cTick').style.left=cTk.toFixed(1)+'%';
+    document.getElementById('cTickLbl').textContent='低標 '+g.cMin;
+    var cBar=document.getElementById('cBar'),cStat=document.getElementById('cStat');
+    cBar.style.width=cPct+'%';
+    if(c<g.cMin){cBar.style.background='#E69D45';cStat.style.color='#F5B971';cStat.textContent='未達低標 (差'+(g.cMin-c)+')';}
+    else if(c<=g.cTar){cBar.style.background='#34D399';cStat.style.color='#6EE7B7';cStat.textContent='✓ 黃金區間';}
+    else if(c<=1550){cBar.style.background='#FBBF24';cStat.style.color='#FDE047';cStat.textContent='日常消耗內';}
+    else{cBar.style.background='#F87171';cStat.style.color='#FCA5A5';cStat.textContent='超過建議 (+'+(c-g.cTar)+')';}
+  }
+
+  function buildCards(items){
+    var h='';
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      var isC=String(it[0]).indexOf('u_')===0;
+      h+='<div class="fcard" data-act="add-f" data-id="'+esc(it[0])+'">'+
+        (isC?'<button type="button" class="delx" data-act="del-c" data-id="'+esc(it[0])+'">✕</button>':'')+
+        '<div><div class="fname">'+esc(it[2])+'</div><div class="fsub">'+esc(it[3])+'</div></div>'+
+        '<div class="fmeta"><div class="frow"><span class="bp">'+it[5]+'g 蛋白</span><span class="bk">'+it[4]+' kcal</span></div>'+
+        '<div class="fmacro"><span>脂'+it[6]+' 碳'+it[7]+'</span><span>'+(it[8]?'$'+it[8]:'')+'</span></div></div></div>';
+    }
+    return h||'<div style="grid-column:1/-1;text-align:center;padding:24px;color:#888;font-size:13px">找不到相符項目</div>';
+  }
+
+  function filterCat(catCode,kw){
+    var all=allItems(),res=[],k=kw.toLowerCase();
+    for(var i=0;i<all.length;i++){
+      var it=all[i];
+      if(it[1]!==catCode)continue;
+      if(k&&it[2].toLowerCase().indexOf(k)===-1&&it[3].toLowerCase().indexOf(k)===-1)continue;
+      res.push(it);
+    }
+    return res;
+  }
+
+  function renderCook(){
+    var ch='';
+    for(var k=0;k<COOK_CATS.length;k++){
+      ch+='<button type="button" class="chip'+(st.cookCat===COOK_CATS[k][0]?' on':'')+'" data-act="c-cat" data-c="'+COOK_CATS[k][0]+'">'+esc(COOK_CATS[k][1])+'</button>';
+    }
+    document.getElementById('cookCatBar').innerHTML=ch;
+    var kw=st.qCook.toLowerCase(),all=allItems(),res=[];
+    for(var i=0;i<all.length;i++){
+      var it=all[i];
+      if(it[1].indexOf('c_')!==0)continue;
+      if(st.cookCat!=='all'&&it[1]!==st.cookCat)continue;
+      if(kw&&it[2].toLowerCase().indexOf(kw)===-1&&it[3].toLowerCase().indexOf(kw)===-1)continue;
+      res.push(it);
+    }
+    document.getElementById('cookGrid').innerHTML=buildCards(res);
+  }
+
+  function renderSnack(){
+    var ch='';
+    for(var k=0;k<SNACK_CATS.length;k++){
+      ch+='<button type="button" class="chip'+(st.snackCat===SNACK_CATS[k][0]?' on':'')+'" data-act="s-cat" data-c="'+SNACK_CATS[k][0]+'">'+esc(SNACK_CATS[k][1])+'</button>';
+    }
+    document.getElementById('snackCatBar').innerHTML=ch;
+    var kw=st.qSnack.toLowerCase(),all=allItems(),res=[];
+    for(var i=0;i<all.length;i++){
+      var it=all[i];
+      if(it[1].indexOf('d_')!==0)continue;
+      if(st.snackCat!=='all'&&it[1]!==st.snackCat)continue;
+      if(kw&&it[2].toLowerCase().indexOf(kw)===-1&&it[3].toLowerCase().indexOf(kw)===-1)continue;
+      res.push(it);
+    }
+    document.getElementById('snackGrid').innerHTML=buildCards(res);
+  }
+
+  function renderAllLists(){
+    renderCook();
+    document.getElementById('bkGrid').innerHTML=buildCards(filterCat('o_bk',st.qBk));
+    document.getElementById('lunchGrid').innerHTML=buildCards(filterCat('o_lunch',st.qLunch));
+    document.getElementById('nightGrid').innerHTML=buildCards(filterCat('o_night',st.qNight));
+    renderSnack();
+  }
+
+  function renderW(){
+    var h='';
+    for(var i=0;i<WDB.length;i++){
+      h+='<button type="button" class="wpill'+(st.wIdx===i?' on':'')+'" data-act="w-pick" data-i="'+i+'">'+esc(WDB[i][0])+'</button>';
+    }
+    document.getElementById('wPills').innerHTML=h;
+    updW();
+  }
+  function updW(){
+    var w=WDB[st.wIdx]||WDB[0];
+    var g=Math.max(1,parseFloat(document.getElementById('wGram').value)||0),r=g/100;
+    document.getElementById('wTitle').textContent=w[0]+' · '+g+'g';
+    document.getElementById('wRes').textContent=(Math.round(w[2]*r*10)/10)+'g 蛋白 ｜ '+Math.round(w[1]*r)+' kcal ｜ $'+Math.round(w[5]*r);
+  }
+
+  function renderLog(){
+    var tq=0;
+    for(var i=0;i<st.log.length;i++)tq+=st.log[i][7];
+    document.getElementById('logCnt').textContent=tq;
+    var cb=document.getElementById('clrBtn');
+    if(!st.log.length){
+      cb.classList.add('hide');
+      document.getElementById('logList').innerHTML='<div style="text-align:center;padding:24px;color:#888;font-size:13px">尚無紀錄，點擊上方餐點即可累加</div>';
+      return;
+    }
+    cb.classList.remove('hide');
+    var h='';
+    for(var j=0;j<st.log.length;j++){
+      var it=st.log[j];
+      h+='<div class="litem"><div style="min-width:0;flex:1">'+
+        '<div style="font-size:13px;font-weight:700">'+esc(it[0])+' <span style="font-size:11px;color:#777;font-weight:400">'+esc(it[1])+'</span></div>'+
+        '<div style="font-size:11.5px;font-weight:700;margin-top:2px"><span style="color:#4A7363">'+(Math.round(it[3]*it[7]*10)/10)+'g蛋白</span> · '+
+        '<span style="color:#B85D6F">'+Math.round(it[2]*it[7])+'kcal</span>'+(it[6]?' · $'+Math.round(it[6]*it[7]):'')+'</div></div>'+
+        '<div class="qbox"><button type="button" class="qbtn" data-act="qty" data-i="'+j+'" data-d="-1">−</button>'+
+        '<span style="min-width:20px;text-align:center;font-weight:800;font-size:13px">'+it[7]+'</span>'+
+        '<button type="button" class="qbtn" data-act="qty" data-i="'+j+'" data-d="1">＋</button></div></div>';
+    }
+    document.getElementById('logList').innerHTML=h;
+  }
+
+  function addLog(nm,sub,c,p,f,cb,pr){
+    for(var i=0;i<st.log.length;i++){
+      if(st.log[i][0]===nm&&st.log[i][1]===sub&&st.log[i][2]===c){
+        st.log[i][7]+=1;save();renderLog();renderDash();toast('已加入：'+nm+' (+'+p+'g蛋白)');return;
+      }
+    }
+    st.log.unshift([nm,sub,c,p,f||0,cb||0,pr||0,1]);
+    save();renderLog();renderDash();toast('已加入：'+nm+' (+'+p+'g蛋白)');
+  }
+
+  /* 全域事件委派 */
+  document.body.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');
+    if(!b)return;
+    var a=b.getAttribute('data-act');
+    if(a==='tab'){
+      var t=b.getAttribute('data-t');
+      ['cook','bk','lunch','night','snack','weight'].forEach(function(x){document.getElementById('pane-'+x).classList.toggle('hide',x!==t);});
+      var bs=document.querySelectorAll('#tabBar .tbtn');
+      for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-t')===t);
+    }else if(a==='c-cat'){
+      st.cookCat=b.getAttribute('data-c');renderCook();
+    }else if(a==='s-cat'){
+      st.snackCat=b.getAttribute('data-c');renderSnack();
+    }else if(a==='del-c'){
+      e.stopPropagation();
+      var did=b.getAttribute('data-id');
+      st.cust=st.cust.filter(function(x){return x[0]!==did;});
+      save();renderAllLists();toast('已刪除自訂項目');
+    }else if(a==='add-f'){
+      var fid=b.getAttribute('data-id'),all=allItems();
+      for(var k=0;k<all.length;k++){
+        if(all[k][0]===fid){var x=all[k];addLog(x[2],x[3],x[4],x[5],x[6],x[7],x[8]);break;}
+      }
+    }else if(a==='w-pick'){
+      st.wIdx=parseInt(b.getAttribute('data-i'),10)||0;
+      if(WDB[st.wIdx][0].indexOf('85g')!==-1)document.getElementById('wGram').value=85;
+      renderW();
+    }else if(a==='w-add'){
+      var inp=document.getElementById('wGram');
+      inp.value=Math.max(1,(parseFloat(inp.value)||0)+parseFloat(b.getAttribute('data-v')));updW();
+    }else if(a==='w-set'){
+      document.getElementById('wGram').value=b.getAttribute('data-v');updW();
+    }else if(a==='w-ok'){
+      var w=WDB[st.wIdx]||WDB[0],g=Math.max(1,parseFloat(document.getElementById('wGram').value)||0),r=g/100;
+      addLog(w[0],g+'g',Math.round(w[1]*r),Math.round(w[2]*r*10)/10,Math.round(w[3]*r*10)/10,Math.round(w[4]*r*10)/10,Math.round(w[5]*r));
+    }else if(a==='qty'){
+      var idx=parseInt(b.getAttribute('data-i'),10),d=parseInt(b.getAttribute('data-d'),10);
+      if(st.log[idx]){
+        st.log[idx][7]+=d;
+        if(st.log[idx][7]<=0)st.log.splice(idx,1);
+        save();renderLog();renderDash();
+      }
+    }else if(a==='clr-log'){
+      st.log=[];save();renderLog();renderDash();toast('已清空今日紀錄');
+    }else if(a==='open-goal'){
+      document.getElementById('mPMin').value=st.goals.pMin;
+      document.getElementById('mPTar').value=st.goals.pTar;
+      document.getElementById('mCMin').value=st.goals.cMin;
+      document.getElementById('mCTar').value=st.goals.cTar;
+      document.getElementById('goalModal').classList.remove('hide');
+    }else if(a==='pre-goal'){
+      document.getElementById('mPMin').value=b.getAttribute('data-pm');
+      document.getElementById('mPTar').value=b.getAttribute('data-pt');
+      document.getElementById('mCMin').value=b.getAttribute('data-cm');
+      document.getElementById('mCTar').value=b.getAttribute('data-ct');
+    }else if(a==='save-goal'){
+      var pm=parseFloat(document.getElementById('mPMin').value)||55;
+      var pt=parseFloat(document.getElementById('mPTar').value)||72;
+      var cm=parseInt(document.getElementById('mCMin').value,10)||1150;
+      var ct=parseInt(document.getElementById('mCTar').value,10)||1350;
+      st.goals={pMin:Math.min(pm,pt),pTar:pt,cMin:Math.min(cm,ct),cTar:ct};
+      save();renderDash();document.getElementById('goalModal').classList.add('hide');toast('已更新雙基準線目標');
+    }else if(a==='open-cust'){
+      document.getElementById('cCat').value=b.getAttribute('data-def')||'c_meat';
+      document.getElementById('custModal').classList.remove('hide');
+    }else if(a==='save-cust'){
+      var cn=document.getElementById('cName').value.trim();
+      var ck=parseFloat(document.getElementById('cKcal').value);
+      var cp=parseFloat(document.getElementById('cPro').value);
+      if(!cn||isNaN(ck)||isNaN(cp)){toast('請填寫名稱、熱量與蛋白質');return;}
+      st.cust.unshift([
+        'u_'+Date.now(),document.getElementById('cCat').value||'c_meat',cn,
+        document.getElementById('cSub').value.trim()||'1份',Math.round(ck),cp,
+        parseFloat(document.getElementById('cFat').value)||0,
+        parseFloat(document.getElementById('cCarb').value)||0,
+        parseFloat(document.getElementById('cPrice').value)||0
+      ]);
+      save();renderAllLists();document.getElementById('custModal').classList.add('hide');toast('已新增：'+cn);
+    }else if(a==='open-bk'){
+      document.getElementById('bkArea').value=JSON.stringify({goals:st.goals,cust:st.cust,log:st.log});
+      document.getElementById('bkModal').classList.remove('hide');
+    }else if(a==='copy-bk'){
+      var ar=document.getElementById('bkArea');ar.select();
+      try{document.execCommand('copy');toast('已複製 JSON 備份碼');}catch(err){toast('請手動全選複製');}
+    }else if(a==='rest-bk'){
+      try{
+        var o=JSON.parse(document.getElementById('bkArea').value.trim());
+        if(o.goals)st.goals=o.goals;
+        if(Array.isArray(o.cust))st.cust=o.cust;
+        if(Array.isArray(o.log))st.log=o.log;
+        save();renderDash();renderAllLists();renderLog();document.getElementById('bkModal').classList.add('hide');toast('已成功還原資料');
+      }catch(err){toast('JSON 格式錯誤');}
+    }else if(a==='copy-sum'){
+      var ls=[
+        '🌸 靖雯 (161cm/48kg) '+document.getElementById('dateTxt').textContent,
+        '💪 蛋白質：'+document.getElementById('pCur').textContent+'g (低標'+st.goals.pMin+'g/建議'+st.goals.pTar+'g) '+document.getElementById('pStat').textContent,
+        '🔥 熱量：'+document.getElementById('cCur').textContent+'kcal (低標'+st.goals.cMin+'/建議'+st.goals.cTar+') '+document.getElementById('cStat').textContent,
+        '🥑 脂肪：'+document.getElementById('fCur').textContent+'g ｜ 🍚 碳水：'+document.getElementById('cbCur').textContent+'g ｜ 💰 $'+document.getElementById('costCur').textContent
+      ];
+      for(var m=0;m<st.log.length;m++){
+        var it=st.log[m];
+        ls.push('• '+it[0]+' ('+it[1]+') ×'+it[7]+'：'+(Math.round(it[3]*it[7]*10)/10)+'g蛋白 / '+Math.round(it[2]*it[7])+'kcal');
+      }
+      var ta=document.createElement('textarea');ta.value=ls.join('\n');ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('📋 已複製今日摘要');}catch(err){toast('複製失敗');}
+      document.body.removeChild(ta);
+    }else if(a==='close-m'){
+      var ms=document.querySelectorAll('.modal');
+      for(var n=0;n<ms.length;n++)ms[n].classList.add('hide');
+    }
+  });
+
+  document.getElementById('qCook').addEventListener('input',function(e){st.qCook=e.target.value.trim();renderCook();});
+  document.getElementById('qBk').addEventListener('input',function(e){st.qBk=e.target.value.trim();renderAllLists();});
+  document.getElementById('qLunch').addEventListener('input',function(e){st.qLunch=e.target.value.trim();renderAllLists();});
+  document.getElementById('qNight').addEventListener('input',function(e){st.qNight=e.target.value.trim();renderAllLists();});
+  document.getElementById('qSnack').addEventListener('input',function(e){st.qSnack=e.target.value.trim();renderSnack();});
+  document.getElementById('wGram').addEventListener('input',updW);
+
+  var now=new Date();
+  document.getElementById('dateTxt').textContent=now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate()+' 飲食紀錄';
+  var opts='';
+  for(var y=0;y<ALL_CATS.length;y++)opts+='<option value="'+ALL_CATS[y][0]+'">'+esc(ALL_CATS[y][1])+'</option>';
+  document.getElementById('cCat').innerHTML=opts;
+
+  load();renderDash();renderAllLists();renderW();renderLog();
+})();
+</script>
+</body>
+</html>
